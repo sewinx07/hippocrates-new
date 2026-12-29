@@ -1,0 +1,12 @@
+/* Composants propres au module Activité sportive. Le style général est dans commun/css/hippocrates.css. */
+.goal-value { font-size: 1.8rem; }
+.week-chart { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; height: 200px; margin: 18px 0 14px; }
+.week-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 200px; font-size: .75rem; }
+.week-col b { font-weight: 700; line-height: 20px; }
+.week-col i { display: block; flex: none; height: calc((100% - 48px) * var(--h)); width: min(24px, 100%); background: var(--primary); border-radius: 4px 4px 0 0; }
+.week-col span { height: 24px; line-height: 24px; color: var(--muted); }
+.week-col:hover i { background: var(--primary-dark); }
+.week-goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--muted); pointer-events: none; }
+.week-goal small { position: absolute; right: 0; top: -17px; color: var(--muted); font-size: .7rem; background: #fff; padding: 0 3px; }
+.card.sport-hero { color: #fff; background: linear-gradient(135deg, var(--navy), var(--primary)); }
+.sport-hero h1 { color: #fff; }
