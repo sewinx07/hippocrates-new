@@ -1,0 +1,11 @@
+/* Styles propres au module Nutrition. Le reste vient de commun/css/hippocrates.css. */
+.card.narrow { max-width: 780px; }
+.big-number { margin-bottom: 10px; color: var(--muted); } .big-number strong { font-size: 1.8rem; font-weight: 800; color: #0b3c49; }
+.progress-fill.over { background: #b8640f; } p.after-bar { margin: 10px 0 14px; } .profile-actions { margin-top: 18px; }
+.glasses { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.glasses i { width: 17px; height: 25px; border: 2px solid #9fcfc6; border-top-width: 0; border-radius: 0 0 6px 6px; } .glasses i.full { background: #1b998b; border-color: #1b998b; }
+.advice.card { margin-top: 20px; } .advice .alert { margin-bottom: 10px; } .advice > p { margin: 0; }
+.kcal-chart { position: relative; display: flex; gap: 10px; height: 250px; }
+.kcal-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; font-size: .78rem; }
+.kcal-col i { width: min(38px, 80%); height: calc((100% - 50px) * var(--h)); background: #1b998b; border-radius: 4px 4px 0 0; } .kcal-col span { height: 24px; line-height: 28px; color: var(--muted); }
+.kcal-goal { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #5a6b78; } .kcal-goal small { position: absolute; right: 0; bottom: 2px; background: #fff; padding: 0 4px; }
