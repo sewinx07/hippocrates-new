@@ -1,0 +1,57 @@
+/* Composants propres au module Santé mentale. Le style général est dans commun/css/hippocrates.css. */
+.notif-toast { position: relative; width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 26px; gap: 12px; padding: 14px 14px 17px; background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 14px; box-shadow: 0 18px 40px rgba(11, 60, 73, .18), 0 2px 6px rgba(11, 60, 73, .08); overflow: hidden; pointer-events: auto; transform: translateX(118%); opacity: 0; animation: notif-toast-in .42s cubic-bezier(.2, .8, .2, 1) forwards; }
+.notif-toast.is-leaving { animation: notif-toast-out .28s ease forwards; }
+.notif-create { border-left-color: var(--success); }
+.notif-update { border-left-color: var(--warning); }
+.notif-delete { border-left-color: var(--danger); }
+.notif-toast-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; font-size: 1.05rem; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); }
+.notif-create .notif-toast-icon { background: var(--success-bg); color: #15803d; }
+.notif-update .notif-toast-icon { background: var(--warning-bg); color: #b45309; }
+.notif-delete .notif-toast-icon { background: var(--danger-bg); color: var(--danger); }
+.notif-toast-body { min-width: 0; }
+.notif-toast-title { margin: 0 0 2px; font-family: var(--heading-font); font-size: .98rem; font-weight: 700; color: var(--text); }
+.notif-toast-message { margin: 0; font-size: .88rem; line-height: 1.42; color: var(--text); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.notif-toast-time { display: block; margin-top: 5px; font-size: .72rem; color: var(--muted); }
+.notif-toast-close { align-self: start; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.notif-toast-close:hover { background: var(--bg); color: var(--text); }
+.notif-toast-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--primary); transform-origin: left center; animation-name: notif-toast-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
+.notif-create .notif-toast-progress { background: var(--success); }
+.notif-update .notif-toast-progress { background: var(--warning); }
+.notif-delete .notif-toast-progress { background: var(--danger); }
+.notif-toast:hover .notif-toast-progress, .notif-toast:focus-within .notif-toast-progress, .notif-toast.is-paused .notif-toast-progress { animation-play-state: paused; }
+@media (max-width: 560px) {
+    .notif-toast { grid-template-columns: 34px minmax(0, 1fr) 24px; padding: 12px 12px 15px; }
+    .notif-toast-icon { width: 34px; height: 34px; font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .notif-toast { animation: none; transform: none; opacity: 1; }
+}
+@keyframes notif-toast-in {
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes notif-toast-out {
+    to { transform: translateX(118%); opacity: 0; }
+}
+@keyframes notif-toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* Courbe d'humeur, curseur, soutien, respiration guidée */
+.mood-chart { width: 100%; height: auto; display: block; }
+.mood-chart text { font-size: 11px; fill: var(--muted); }
+.mood-chart .grid-line { stroke: var(--border); stroke-width: 1; }
+.mood-chart .mood-line { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mood-chart .dot { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.mood-chart .hit { fill: transparent; }
+.mood-chart .mood-point { outline: none; }
+.mood-chart .mood-point:hover .dot, .mood-chart .mood-point:focus .dot { r: 7px; }
+.mood-range { display: flex; align-items: center; gap: 14px; }
+.mood-range input { flex: 1; padding: 0; accent-color: var(--primary); }
+.mood-range output { font-weight: 800; min-width: 48px; }
+.support-card { border-left: 4px solid var(--primary); background: var(--primary-light); }
+.breathing { max-width: 620px; margin: 0 auto; text-align: center; }
+.breathing .btn-row { justify-content: center; }
+.breathing select { width: auto; }
+.breath-stage { display: grid; place-items: center; height: 280px; }
+.breath-circle { width: 240px; height: 240px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 1.9rem; font-weight: 800; transform: scale(.55); transition: transform 1s ease-in-out; }
